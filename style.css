@@ -12,8 +12,8 @@ body {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    background-color: #daa85a;
-    color: #362307;
+    background-color: #68b5b5;
+    color: #590d22;
     font-family: 'Goudy Bookletter 1911', serif;
     text-align: center;
 }
@@ -30,8 +30,8 @@ aside {
     left: 0;
     width: 150px;
     height: 100vh;
-    background: #362307;
-    color: #eedbb8;
+    background: #d62828;
+    color: #fffdf7;
     border-right: 4px solid #eedbb8;
     padding: 24px 14px;
     text-align: left;
@@ -45,14 +45,14 @@ aside a {
     display: block;
     margin-top: 6px;
     padding: 6px 8px;
-    color: #eedbb8;
+    color: #fffdf7;
     font-weight: bold;
     text-decoration: none;
 }
  
 aside a:hover {
-    background: #eedbb8;
-    color: #362307;
+    background: #fffdf7;
+    color: #d62828;
 }
  
 main {
@@ -83,6 +83,30 @@ section {
     border: 4px solid #362307;
     box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
 }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #ffffff, transparent),
+        radial-gradient(4px 4px at 90px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 160px 50px, #ffffff, transparent),
+        radial-gradient(3px 3px at 230px 120px, #ffffff, transparent),
+        radial-gradient(4px 4px at 310px 40px, #ffffff, transparent);
+    background-size: 350px 350px;
+    animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 350px;
+    }
+}
+
 #top-drawer {
     top: -10px;
     left: 50%;
@@ -108,6 +132,34 @@ section {
 
 #left-drawer:hover {
     transform: translateY(-50%) translateX(-250px);
+}
+
+#bottom-drawer {
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 360px;
+    padding-top: 220px;
+    padding-bottom: 30px;
+    transition: transform 0.4s ease;
+}
+#bottom-drawer:hover {
+    transform: translateX(-50%) translateY(130px);
+}
+#right-drawer {
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 360px;
+    height: 180px;
+    padding-left: 220px;
+    padding-right: 25px;
+    text-align: right;
+    transition: transform 0.4s ease;
+}
+#right-drawer:hover {
+    transform: translateY(-50%) translateX(140px);
 }
 .notebook {
     width: 170px;
@@ -177,4 +229,49 @@ figcaption {
     text-decoration: none;
     font-weight: bold;
     font-size: 0.8rem;
+}
+.pull {
+    position: absolute;
+    width: 48px;
+    height: 8px;
+    background: linear-gradient(180deg, #f4d35e, #b0892c);
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.pull::before,
+.pull::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 8px;
+    background-color: #8c6a1f;
+    bottom: -4px;
+}
+
+.pull::before { left: 6px; }
+.pull::after { right: 6px; }
+
+#top-drawer .pull {
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#bottom-drawer .pull {
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+}
+
+#left-drawer .pull {
+    left: -15px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+#right-drawer .pull {
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
 }
